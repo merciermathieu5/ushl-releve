@@ -1,8 +1,8 @@
 {
   "name": "ushl-releve",
   "private": true,
-  "description": "Relèves centrales USHL (alignements et production) et surveillance des simulations pour les interfaces de DG",
+  "description": "Interface de DG unique des 32 équipes USHL, relèves centrales (alignements et production) et surveillance des simulations",
   "scripts": {
-    "test": "node valide.js && node valide-alignements.js && node valide-production.js"
+    "test": "node valide.js && node valide-alignements.js && node valide-production.js && node valide-interface.js && node valide-equipes.js"
   }
 }

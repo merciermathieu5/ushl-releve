@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Relève CENTRAL de la production des 22 clubs sur ushl.ca : écrit
- * data/production.json dans ushl-releve. Chaque interface de DG copie ensuite
- * la part de son club (workflow « Relève de la production USHL » de chaque
- * dépôt, script copier-production.mjs) au lieu d'interroger ushl.ca.
+ * Relève CENTRAL de la production des 32 clubs sur ushl.ca : écrit
+ * data/production.json dans ushl-releve. L'interface de DG unique (index.html
+ * de ce dépôt) y lit la part du club choisi, sans interroger ushl.ca.
+ * (Jusqu'au 28 novembre 2026 : 22 clubs, et chaque interface par équipe
+ * copiait sa part dans son propre dépôt.)
  *
  * Pourquoi (27 novembre 2026) : chaque dépôt relevait sa production lui-même
  * (3 pages, jusqu'à 3 essais chacune, puis un job de reprise), à chaque
@@ -12,10 +13,10 @@
  * lectures identiques de la page XtraStats; ushl.ca servait alors sa page
  * anti-robot et les relèves échouaient en série (courriels « Run failed »).
  * Ici : XtraStats une seule fois, puis 2 pages par club, lentement, soit
- * 45 requêtes par relève au lieu de plus de 130.
+ * 65 requêtes par relève pour 32 clubs (45 pour 22 auparavant).
  *
- * Les parseurs ne sont pas réécrits : l'index.html d'une interface (celui des
- * Sharks dans le workflow) est chargé dans jsdom et ses fonctions
+ * Les parseurs ne sont pas réécrits : l'index.html de l'interface unique (celui
+ * de ce dépôt) est chargé dans jsdom et ses fonctions
  * (parseScoring, parseXtra, validerPointage, extraireFiche) sont réutilisées
  * telles quelles, comme les adresses de son CONFIG (le code du club y est
  * remplacé). Le serveur et le navigateur lisent donc les pages pareil.
@@ -44,7 +45,7 @@
  *           [--sortie data/production.json] [--rosters data/rosters.json]
  *           [--equipes CODE1,CODE2,XTRA]
  *  --equipes  ne relève que ces clubs (XTRA = la page XtraStats); sert au job
- *             de reprise. Sans cette option : XtraStats et les 22 clubs.
+ *             de reprise. Sans cette option : XtraStats et les 32 clubs.
  * Variables : USHL_RACINE (ex. http://127.0.0.1:8080) remplace https://ushl.ca
  *             (tests hors ligne); USHL_RAPIDE=1 supprime les pauses (tests).
  * Sortie : code 0 si tout a été relevé, 1 sinon (les parts fraîches sont
@@ -57,7 +58,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 
-import { DEPOTS, EQUIPES } from './depots.mjs';
+import { CLUBS } from './depots.mjs';
 
 const RACINE = process.env.USHL_RACINE || null;
 const DELAI_MS = 20000;
@@ -160,8 +161,7 @@ async function main() {
     if (!urls[cle]) throw new Error(`index.html ne déclare pas CONFIG.urls.${cle}`);
   }
 
-  const tous = DEPOTS.map(d => EQUIPES[d]);
-  if (tous.some(c => !c)) throw new Error('depots.mjs : un dépôt n\'a pas de code d\'équipe (EQUIPES)');
+  const tous = [...CLUBS];
   const demandes = FILTRE ? FILTRE.split(',').map(s => s.trim()).filter(Boolean) : [XTRA, ...tous];
   const inconnus = demandes.filter(c => c !== XTRA && !tous.includes(c));
   if (inconnus.length) throw new Error(`club(s) inconnu(s) : ${inconnus.join(', ')}`);
