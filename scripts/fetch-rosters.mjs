@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Relève CENTRAL des alignements PRO des 32 clubs sur ushl.ca : écrit
- * data/rosters.json dans ushl-releve. Les 22 interfaces de DG copient ensuite
- * ce fichier (workflow « Relève des alignements USHL » de chaque dépôt) au lieu
- * d'interroger ushl.ca chacune de leur côté.
+ * data/rosters.json dans ushl-releve, que l'interface de DG unique (index.html
+ * de ce dépôt) lit sur place. (Jusqu'au 28 novembre 2026, les 22 interfaces
+ * par équipe copiaient ce fichier dans leur propre dépôt.)
  *
  * Pourquoi (26 novembre 2026) : les 22 dépôts relevaient les 32 pages en même
  * temps, soit plus de 700 requêtes en quelques minutes depuis les adresses de
@@ -11,8 +11,8 @@
  * Please wait while your request is being verified ») à presque tous. Un seul
  * relevé, lent et espacé, en fait 32.
  *
- * Le parseur n'est pas réécrit ici : on charge l'index.html d'une interface
- * (--interface, celui des Sharks dans le workflow) dans jsdom et on réutilise
+ * Le parseur n'est pas réécrit ici : on charge l'index.html de l'interface
+ * unique (--interface, celui de ce dépôt par défaut) dans jsdom et on réutilise
  * parseRoster tel quel. Le serveur et le navigateur interprètent donc les
  * pages exactement de la même façon.
  *

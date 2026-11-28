@@ -1,10 +1,10 @@
 /**
  * Validation hors ligne du relevé central des alignements
- * (scripts/fetch-rosters.mjs) et de la diffusion (scripts/diffuser.mjs).
+ * (scripts/fetch-rosters.mjs).
  *
- * Un faux ushl.ca (TeamRosters.php) et une fausse API GitHub tournent en local.
- * Le parseur vient de l'index.html d'une interface : par défaut ../Sharks ou
- * ../sharks à côté de ce dépôt, sinon la variable USHL_INTERFACE.
+ * Un faux ushl.ca (TeamRosters.php) tourne en local. Le parseur vient de
+ * l'interface unique (index.html de ce dépôt), sinon de USHL_INTERFACE.
+ * (La diffusion vers les 22 dépôts d'interface a été retirée le 28 novembre 2026.)
  * jsdom doit être installé : npm install jsdom --no-save
  *
  * Usage : node valide-alignements.js
@@ -16,7 +16,6 @@ const path = require('node:path');
 const { execFile } = require('node:child_process');
 
 const RELEVE = path.join(__dirname, 'scripts', 'fetch-rosters.mjs');
-const DIFFUSER = path.join(__dirname, 'scripts', 'diffuser.mjs');
 const EQUIPES = [
   'ANAHEIM', 'BOSTON', 'BUFFALO', 'CALGARY', 'CAROLINA', 'CHICAGO', 'COLORADO',
   'COLUMBUS', 'DALLAS', 'DETROIT', 'EDMONTON', 'FLORIDE', 'ISLANDERS',
@@ -25,8 +24,8 @@ const EQUIPES = [
   'TORONTO', 'UTAH', 'VANCOUVER', 'VEGAS', 'WASHINGTON', 'WINNIPEG'
 ];
 
-const INTERFACE = process.env.USHL_INTERFACE ||
-  ['../Sharks/index.html', '../sharks/index.html'].map(p => path.join(__dirname, p)).find(p => fs.existsSync(p));
+// Les parseurs viennent de l'interface unique de ce dépôt (ou de USHL_INTERFACE).
+const INTERFACE = path.resolve(process.env.USHL_INTERFACE || path.join(__dirname, 'index.html'));
 if (!INTERFACE || !fs.existsSync(INTERFACE)) {
   console.log('Interface introuvable (USHL_INTERFACE) : validation des alignements sautée.');
   process.exit(0);
@@ -164,19 +163,6 @@ const remettre = () => { faux.francais = false; faux.bloquerDes = Infinity; faux
   remettre(); faux.bloquerDes = 0; d = dossierNeuf(false);
   r = await lancer(RELEVE, d, argsI);
   verifier(r.code === 1 && !fs.existsSync(path.join(d, 'data', 'rosters.json')), 'aucun fichier créé');
-
-  console.log('7. Diffusion : rosters.yml lancé dans les 22 dépôts');
-  remettre(); d = dossierNeuf(false);
-  r = await lancer(DIFFUSER, d, [], { USHL_DISPATCH_TOKEN: 'jeton-test' });
-  verifier(r.code === 0, 'code de sortie 0');
-  verifier(faux.appels.length === 22, '22 déclenchements (obtenu ' + faux.appels.length + ')');
-  verifier(faux.appels.every(a => a.workflow === 'rosters.yml' && a.ref === 'main' && a.auth === 'Bearer jeton-test'), 'rosters.yml sur main avec le jeton');
-  verifier(new Set(faux.appels.map(a => a.depot)).size === 22, '22 dépôts distincts');
-
-  console.log('8. Diffusion sans jeton : refus, code 1');
-  remettre();
-  r = await lancer(DIFFUSER, d, [], { USHL_DISPATCH_TOKEN: '' });
-  verifier(r.code === 1 && faux.appels.length === 0, 'rien envoyé');
 
   serveur.close();
   console.log(`\n${ok}/${ok + ko} vérifications réussies`);

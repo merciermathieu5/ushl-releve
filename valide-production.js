@@ -1,13 +1,11 @@
 /**
- * Validation hors ligne du relevé central de la production
- * (scripts/fetch-production.mjs), de la diffusion (scripts/diffuser.mjs
- * --workflow production.yml) et, si l'interface des Sharks est clonée à côté,
- * de la copie dans une interface (scripts/copier-production.mjs).
+ * Validation hors ligne du relevé central de la production des 32 clubs
+ * (scripts/fetch-production.mjs).
  *
- * Un faux ushl.ca (XtraStats, TeamScoringTemplate.php, TeamScoring.php) et une
- * fausse API GitHub tournent en local. Les parseurs viennent de l'index.html
- * d'une interface : par défaut ../Sharks ou ../sharks à côté de ce dépôt,
- * sinon la variable USHL_INTERFACE. jsdom doit être installé :
+ * Un faux ushl.ca (XtraStats, TeamScoringTemplate.php, TeamScoring.php) tourne
+ * en local. Les parseurs viennent de l'interface unique (index.html de ce
+ * dépôt), sinon de USHL_INTERFACE. La lecture de la part d'un club par
+ * l'interface est validée par valide-equipes.js. jsdom doit être installé :
  * npm install jsdom --no-save
  *
  * Usage : node valide-production.js
@@ -19,21 +17,21 @@ const path = require('node:path');
 const { execFile } = require('node:child_process');
 
 const RELEVE = path.join(__dirname, 'scripts', 'fetch-production.mjs');
-const DIFFUSER = path.join(__dirname, 'scripts', 'diffuser.mjs');
 const CLUBS = [
   'CHICAGO', 'BOSTON', 'MONTREAL', 'VANCOUVER', 'WASHINGTON', 'NEWJERSEY',
   'ANAHEIM', 'CALGARY', 'PHILLY', 'VEGAS', 'CAROLINA', 'ISLANDERS', 'WINNIPEG',
   'SEATTLE', 'TAMPABAY', 'EDMONTON', 'PITTSBURGH', 'NASHVILLE', 'BUFFALO',
-  'SANJOSE', 'DALLAS', 'OTTAWA'
+  'SANJOSE', 'DALLAS', 'OTTAWA',
+  'COLORADO', 'COLUMBUS', 'DETROIT', 'FLORIDE', 'LOSANGELES', 'MINNESOTA',
+  'NYRANGERS', 'ST.LOUIS', 'TORONTO', 'UTAH'
 ];
 
-const INTERFACE = process.env.USHL_INTERFACE ||
-  ['../Sharks/index.html', '../sharks/index.html'].map(p => path.join(__dirname, p)).find(p => fs.existsSync(p));
+// Les parseurs viennent de l'interface unique de ce dépôt (ou de USHL_INTERFACE).
+const INTERFACE = path.resolve(process.env.USHL_INTERFACE || path.join(__dirname, 'index.html'));
 if (!INTERFACE || !fs.existsSync(INTERFACE)) {
   console.log('Interface introuvable (USHL_INTERFACE) : validation de la production sautée.');
   process.exit(0);
 }
-const COPIER = path.join(path.dirname(INTERFACE), 'scripts', 'copier-production.mjs');
 
 let ok = 0, ko = 0;
 function verifier(cond, libelle) {
@@ -119,7 +117,16 @@ function dossierNeuf() {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ushl-prod-'));
   fs.mkdirSync(path.join(d, 'data'));
   fs.copyFileSync(path.join(__dirname, 'data', 'rosters.json'), path.join(d, 'data', 'rosters.json'));
-  fs.copyFileSync(path.join(__dirname, 'data', 'production.json'), path.join(d, 'data', 'production.json'));
+  // Relevé « précédent » figé au 26 novembre (fiche 3-16-2, XtraStats du 11/26) à partir
+  // des vraies parts : le résultat ne dépend plus des données réelles du jour.
+  const prec = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'production.json'), 'utf8'));
+  for (const [code, p] of Object.entries(prec.equipes)) {
+    p.fiche = code + ' 3-16-2';
+    if (p.pointage) p.pointage.releve = '2026-11-26T12:00:00.000Z';
+    if (p.xtra) p.xtra.date = '11/26/2026';
+    p.reprises = [];
+  }
+  fs.writeFileSync(path.join(d, 'data', 'production.json'), JSON.stringify(prec, null, 1));
   return d;
 }
 const lire = d => JSON.parse(fs.readFileSync(path.join(d, 'data', 'production.json'), 'utf8'));
@@ -134,14 +141,15 @@ const remettre = () => { faux.bloquerDes = Infinity; faux.xtraBloque = false; fa
   const argsI = ['--interface', INTERFACE];
   let d, r, f;
 
-  console.log('1. Ligue complète : XtraStats une fois, 2 pages par club, 22 parts fraîches');
+  console.log('1. Ligue complète : XtraStats une fois, 2 pages par club, 32 parts fraîches');
   remettre(); d = dossierNeuf();
   r = await lancer(RELEVE, d, argsI, { GITHUB_OUTPUT: path.join(d, 'sortie.txt') });
   f = lire(d);
   verifier(r.code === 0, 'code de sortie 0 : ' + r.sortie.slice(-400));
   verifier(faux.requetes.filter(q => q === 'xtra').length === 1, 'XtraStats lue une seule fois');
-  verifier(faux.requetes.length === 45, '45 requêtes (obtenu ' + faux.requetes.length + ')');
-  verifier(Object.keys(f.equipes).length === 22, '22 parts');
+  verifier(faux.requetes.length === 65, '65 requêtes (obtenu ' + faux.requetes.length + ')');
+  verifier(Object.keys(f.equipes).length === 32, '32 parts');
+  verifier(f.equipes.TORONTO?.fiche === 'TORONTO 10-8-2' && f.equipes['ST.LOUIS']?.pointage.patineurs.length === 8, 'nouveaux clubs relevés (Toronto, St. Louis)');
   verifier(f.maj === '11/27/2026', 'date XtraStats');
   const pit = f.equipes.PITTSBURGH;
   verifier(pit.equipe === 'PITTSBURGH' && pit.fiche === 'PITTSBURGH 10-8-2', 'fiche de Pittsburgh');
@@ -157,7 +165,7 @@ const remettre = () => { faux.bloquerDes = Infinity; faux.xtraBloque = false; fa
   r = await lancer(RELEVE, d, argsI, { GITHUB_OUTPUT: path.join(d, 'sortie.txt') });
   verifier(r.code === 0, 'code de sortie 0');
   verifier(fs.readFileSync(path.join(d, 'data', 'production.json'), 'utf8') === avant2, 'fichier identique (aucun commit à vide)');
-  verifier(!/change=true/.test(sorties(d)), 'pas de change=true (aucune diffusion)');
+  verifier(!/change=true/.test(sorties(d)), 'pas de change=true (aucun commit)');
 
   console.log('3. Nouvelle simulation : seules les parts changées reçoivent un nouvel horodatage');
   remettre(); faux.buts = 9;
@@ -170,11 +178,11 @@ const remettre = () => { faux.bloquerDes = Infinity; faux.xtraBloque = false; fa
   const avant4 = fs.readFileSync(path.join(d, 'data', 'production.json'), 'utf8');
   r = await lancer(RELEVE, d, argsI, { GITHUB_OUTPUT: path.join(d, 'sortie.txt') });
   verifier(r.code === 1, 'code de sortie 1');
-  verifier(faux.requetes.length === 9, '9 requêtes (3 pages × 3 essais) au lieu de 135 (obtenu ' + faux.requetes.length + ')');
+  verifier(faux.requetes.length === 9, '9 requêtes (3 pages × 3 essais) au lieu de 195 (obtenu ' + faux.requetes.length + ')');
   verifier(fs.readFileSync(path.join(d, 'data', 'production.json'), 'utf8') === avant4, 'fichier existant laissé intact');
   verifier(/relevé interrompu/.test(r.sortie), 'interruption nommée dans le journal');
   const ar4 = (sorties(d).match(/a_reprendre=(.*)/) || [])[1] || '';
-  verifier(ar4.split(',').length === 23 && ar4.startsWith('XTRA,'), 'XTRA et les 22 clubs à reprendre');
+  verifier(ar4.split(',').length === 33 && ar4.startsWith('XTRA,'), 'XTRA et les 32 clubs à reprendre');
 
   console.log('5. Bloqué en cours de route : clubs frais écrits, seuls les autres à reprendre');
   remettre(); faux.bloquerDes = 11; d = dossierNeuf();   // xtra + 5 clubs × 2 pages
@@ -217,33 +225,6 @@ const remettre = () => { faux.bloquerDes = Infinity; faux.xtraBloque = false; fa
   remettre();
   r = await lancer(RELEVE, d, [...argsI, '--equipes', 'QUEBEC']);
   verifier(r.code === 1 && /inconnu/.test(r.sortie) && faux.requetes.length === 0, 'refus sans requête');
-
-  console.log('10. Diffusion : production.yml lancé dans les 22 dépôts');
-  remettre();
-  r = await lancer(DIFFUSER, d, ['--workflow', 'production.yml'], { USHL_DISPATCH_TOKEN: 'jeton-test' });
-  verifier(r.code === 0 && faux.appels.length === 22, '22 déclenchements (obtenu ' + faux.appels.length + ')');
-  verifier(faux.appels.every(a => a.workflow === 'production.yml' && a.ref === 'main'), 'production.yml sur main');
-
-  if (fs.existsSync(COPIER)) {
-    console.log('11. Copie dans une interface (Sharks) : part du club, au format attendu');
-    remettre(); d = dossierNeuf();
-    await lancer(RELEVE, d, argsI);
-    const central = path.join(d, 'data', 'production.json');
-    const i = fs.mkdtempSync(path.join(os.tmpdir(), 'ushl-interface-'));
-    fs.mkdirSync(path.join(i, 'data'));
-    fs.copyFileSync(INTERFACE, path.join(i, 'index.html'));
-    r = await lancer(COPIER, i, [central]);
-    const copie = JSON.parse(fs.readFileSync(path.join(i, 'data', 'production.json'), 'utf8'));
-    verifier(r.code === 0 && copie.equipe === 'SANJOSE' && copie.fiche === 'SANJOSE 10-8-2', 'part de SANJOSE copiée');
-    r = await lancer(COPIER, i, [central]);
-    verifier(r.code === 0 && /déjà à jour/.test(r.sortie), 'seconde copie : déjà à jour');
-    const faussé = lire(d); faussé.equipes.SANJOSE.equipe = 'OTTAWA';
-    fs.writeFileSync(central, JSON.stringify(faussé));
-    r = await lancer(COPIER, i, [central]);
-    verifier(r.code === 1 && /porte le code/.test(r.sortie), 'part d\'un autre club refusée');
-  } else {
-    console.log('11. (copier-production.mjs absent de l\'interface : copie non validée)');
-  }
 
   serveur.close();
   console.log(`\n${ok}/${ok + ko} vérifications réussies`);

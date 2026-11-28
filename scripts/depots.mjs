@@ -1,28 +1,22 @@
 /**
- * Les dépôts des interfaces de DG, partagés par surveiller.mjs et diffuser.mjs.
- * Tous sur main, tous avec production.yml et rosters.yml (vérifié le
- * 26 novembre 2026).
+ * Les 32 clubs de la ligue (codes ushl.ca), dans l'ordre du relevé de la
+ * production : les 22 clubs qui avaient leur propre interface, dans l'ordre
+ * de leurs anciens dépôts, puis les 10 autres (ajoutés le 28 novembre 2026
+ * avec l'interface unique).
  *
- * Ajouter une équipe : l'ajouter ici (DEPOTS et EQUIPES) et au jeton USHL_DISPATCH_TOKEN.
+ * Avant le 28 novembre 2026, ce fichier listait aussi les 22 dépôts des
+ * interfaces par équipe, où scripts/diffuser.mjs lançait la copie des relevés.
+ * L'interface unique (index.html de ce dépôt) lit les relevés sur place :
+ * plus de dépôts à prévenir, plus de jeton USHL_DISPATCH_TOKEN.
  */
 export const PROPRIETAIRE = 'merciermathieu5';
 export const BRANCHE = 'main';
 
-export const DEPOTS = [
-  'Blackhawks', 'Bruins', 'Canadiens', 'Canucks', 'Capitals', 'Devils',
-  'Ducks', 'Flames', 'Flyers', 'GoldenKnights', 'Hurricanes', 'Islanders',
-  'Jets', 'Kraken', 'Lightning', 'Oilers', 'Penguins', 'Predateurs',
-  'Sabres', 'Sharks', 'Stars', 'senateurs'
+export const CLUBS = [
+  'CHICAGO', 'BOSTON', 'MONTREAL', 'VANCOUVER', 'WASHINGTON', 'NEWJERSEY',
+  'ANAHEIM', 'CALGARY', 'PHILLY', 'VEGAS', 'CAROLINA', 'ISLANDERS', 'WINNIPEG',
+  'SEATTLE', 'TAMPABAY', 'EDMONTON', 'PITTSBURGH', 'NASHVILLE', 'BUFFALO',
+  'SANJOSE', 'DALLAS', 'OTTAWA',
+  'COLORADO', 'COLUMBUS', 'DETROIT', 'FLORIDE', 'LOSANGELES', 'MINNESOTA',
+  'NYRANGERS', 'ST.LOUIS', 'TORONTO', 'UTAH'
 ];
-
-/* Code d'équipe sur ushl.ca de chaque dépôt (CONFIG.equipe de son index.html,
-   vérifié le 27 novembre 2026). Sert au relevé central de la production. */
-export const EQUIPES = {
-  Blackhawks: 'CHICAGO', Bruins: 'BOSTON', Canadiens: 'MONTREAL',
-  Canucks: 'VANCOUVER', Capitals: 'WASHINGTON', Devils: 'NEWJERSEY',
-  Ducks: 'ANAHEIM', Flames: 'CALGARY', Flyers: 'PHILLY', GoldenKnights: 'VEGAS',
-  Hurricanes: 'CAROLINA', Islanders: 'ISLANDERS', Jets: 'WINNIPEG',
-  Kraken: 'SEATTLE', Lightning: 'TAMPABAY', Oilers: 'EDMONTON',
-  Penguins: 'PITTSBURGH', Predateurs: 'NASHVILLE', Sabres: 'BUFFALO',
-  Sharks: 'SANJOSE', Stars: 'DALLAS', senateurs: 'OTTAWA'
-};

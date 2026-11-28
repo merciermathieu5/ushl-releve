@@ -3,8 +3,8 @@ name: Surveillance des simulations USHL
 # Regarde la date de la page XtraStats de ushl.ca trois fois par heure. Dès
 # qu'elle change (nouvelle simulation), lance « Relève centrale de la production
 # USHL » (production.yml de ce dépôt), puis une seconde fois une heure plus tard
-# par sécurité. Ce relevé lit ushl.ca une seule fois pour les 22 clubs, puis
-# lance la copie dans les interfaces. Voir scripts/surveiller.mjs.
+# par sécurité. Ce relevé lit ushl.ca une seule fois pour les 32 clubs;
+# l'interface unique le lit sur place. Voir scripts/surveiller.mjs.
 #
 # Pourquoi si souvent : GitHub retarde les relevés programmés de plusieurs
 # heures quand il est chargé et en saute parfois. Avec trois chances par heure,
