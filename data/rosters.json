@@ -1,13 +1,13 @@
 {
- "genere": "2026-11-28T04:17:23.202Z",
- "maj": "nov 26 2026",
+ "genere": "2026-11-29T03:31:52.503Z",
+ "maj": "nov 28 2026",
  "source": "ushl.ca — TeamRosters.php (PRO)",
  "nbEquipes": 32,
  "reprises": [],
  "equipes": {
   "ANAHEIM": {
    "fiche": "ANAHEIM 8-10-2",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Sidney Crosby",
@@ -612,8 +612,8 @@
    ]
   },
   "BOSTON": {
-   "fiche": "BOSTON 10-6-5",
-   "maj": "nov 26 2026",
+   "fiche": "BOSTON 11-6-5",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Jordan Kyrou",
@@ -1171,7 +1171,7 @@
   },
   "BUFFALO": {
    "fiche": "BUFFALO 9-11-1",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Mika Zibanejad",
@@ -1777,7 +1777,7 @@
   },
   "CALGARY": {
    "fiche": "CALGARY 6-10-4",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Olivier Nadeau",
@@ -2479,7 +2479,7 @@
   },
   "CAROLINA": {
    "fiche": "CAROLINA 11-10-0",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Evan Vierling",
@@ -3061,7 +3061,7 @@
   },
   "CHICAGO": {
    "fiche": "CHICAGO 11-9-0",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Tim Stutzle",
@@ -3666,8 +3666,8 @@
    ]
   },
   "COLORADO": {
-   "fiche": "COLORADO 9-8-3",
-   "maj": "nov 26 2026",
+   "fiche": "COLORADO 9-9-3",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Nicolas Petan",
@@ -4249,7 +4249,7 @@
   },
   "COLUMBUS": {
    "fiche": "COLUMBUS 10-7-3",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Ryan McLeod",
@@ -4783,7 +4783,7 @@
   },
   "DALLAS": {
    "fiche": "DALLAS 9-10-1",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Gabriel Vilardi",
@@ -5364,8 +5364,8 @@
    ]
   },
   "DETROIT": {
-   "fiche": "DETROIT 10-8-2",
-   "maj": "nov 26 2026",
+   "fiche": "DETROIT 11-8-3",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Martin Necas",
@@ -5995,7 +5995,7 @@
   },
   "EDMONTON": {
    "fiche": "EDMONTON 12-8-0",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Xavier Bourgault",
@@ -6576,8 +6576,8 @@
    ]
   },
   "FLORIDE": {
-   "fiche": "FLORIDE 10-10-1",
-   "maj": "nov 26 2026",
+   "fiche": "FLORIDE 11-10-1",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Rory Kerins",
@@ -6672,6 +6672,30 @@
      "age": 26,
      "salaire": 825000,
      "ct": 3,
+     "backup": false,
+     "horsAlignement": false
+    },
+    {
+     "nom": "Oliver Johansson",
+     "po": "C",
+     "hd": "G",
+     "it": 63,
+     "sp": 79,
+     "st": 68,
+     "en": 76,
+     "du": 75,
+     "di": 82,
+     "sk": 81,
+     "pa": 77,
+     "pc": 74,
+     "df": 61,
+     "sc": 65,
+     "ex": 49,
+     "ld": 40,
+     "ov": 75,
+     "age": 23,
+     "salaire": 95000,
+     "ct": 5,
      "backup": false,
      "horsAlignement": false
     },
@@ -7156,30 +7180,6 @@
      "horsAlignement": false
     },
     {
-     "nom": "Oliver Johansson",
-     "po": "C",
-     "hd": "G",
-     "it": 63,
-     "sp": 79,
-     "st": 68,
-     "en": 76,
-     "du": 75,
-     "di": 82,
-     "sk": 81,
-     "pa": 77,
-     "pc": 74,
-     "df": 61,
-     "sc": 65,
-     "ex": 49,
-     "ld": 40,
-     "ov": 75,
-     "age": 23,
-     "salaire": 95000,
-     "ct": 5,
-     "backup": false,
-     "horsAlignement": true
-    },
-    {
      "nom": "Kasper Kulonummi",
      "po": "D",
      "hd": "D",
@@ -7231,7 +7231,7 @@
   },
   "ISLANDERS": {
    "fiche": "ISLANDERS 12-7-3",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Connor McMichael",
@@ -7714,26 +7714,26 @@
      "horsAlignement": false
     },
     {
-     "nom": "Roman Josi",
+     "nom": "Thomas Harley",
      "po": "D",
      "hd": "G",
-     "it": 61,
-     "sp": 77,
-     "st": 71,
-     "en": 94,
-     "du": 78,
-     "di": 75,
-     "sk": 84,
-     "pa": 80,
-     "pc": 78,
-     "df": 60,
-     "sc": 73,
-     "ex": 99,
-     "ld": 99,
+     "it": 68,
+     "sp": 80,
+     "st": 75,
+     "en": 85,
+     "du": 82,
+     "di": 83,
+     "sk": 78,
+     "pa": 78,
+     "pc": 75,
+     "df": 72,
+     "sc": 75,
+     "ex": 68,
+     "ld": 62,
      "ov": 81,
-     "age": 36,
-     "salaire": 5000000,
-     "ct": 1,
+     "age": 25,
+     "salaire": 5750000,
+     "ct": 3,
      "backup": false,
      "horsAlignement": false
     },
@@ -7813,7 +7813,7 @@
   },
   "LOSANGELES": {
    "fiche": "LOSANGELES 10-10-0",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Brayden Yager",
@@ -8395,7 +8395,7 @@
   },
   "MINNESOTA": {
    "fiche": "MINNESOTA 9-8-3",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Patrick Guay",
@@ -8976,8 +8976,8 @@
    ]
   },
   "MONTREAL": {
-   "fiche": "MONTREAL 10-8-2",
-   "maj": "nov 26 2026",
+   "fiche": "MONTREAL 11-9-2",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Steven Stamkos",
@@ -9582,8 +9582,8 @@
    ]
   },
   "NASHVILLE": {
-   "fiche": "NASHVILLE 8-10-2",
-   "maj": "nov 26 2026",
+   "fiche": "NASHVILLE 8-11-2",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Nazem Kadri",
@@ -10189,7 +10189,7 @@
   },
   "NEWJERSEY": {
    "fiche": "NEWJERSEY 6-13-3",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Frank Nazar",
@@ -10236,6 +10236,30 @@
      "age": 27,
      "salaire": 5950000,
      "ct": 1,
+     "backup": false,
+     "horsAlignement": false
+    },
+    {
+     "nom": "Aleksanteri Kaskimaki",
+     "po": "C",
+     "hd": "G",
+     "it": 68,
+     "sp": 76,
+     "st": 74,
+     "en": 79,
+     "du": 77,
+     "di": 78,
+     "sk": 72,
+     "pa": 75,
+     "pc": 64,
+     "df": 68,
+     "sc": 72,
+     "ex": 48,
+     "ld": 37,
+     "ov": 75,
+     "age": 22,
+     "salaire": 75000,
+     "ct": 2,
      "backup": false,
      "horsAlignement": false
     },
@@ -10312,25 +10336,49 @@
      "horsAlignement": false
     },
     {
-     "nom": "Kirill Kaprizov",
+     "nom": "Joel Farabee",
      "po": "AG",
      "hd": "G",
      "it": 68,
-     "sp": 83,
-     "st": 72,
-     "en": 87,
-     "du": 79,
-     "di": 81,
-     "sk": 87,
-     "pa": 85,
-     "pc": 81,
-     "df": 57,
-     "sc": 84,
-     "ex": 80,
-     "ld": 67,
+     "sp": 90,
+     "st": 69,
+     "en": 86,
+     "du": 77,
+     "di": 79,
+     "sk": 85,
+     "pa": 74,
+     "pc": 80,
+     "df": 62,
+     "sc": 87,
+     "ex": 58,
+     "ld": 50,
+     "ov": 82,
+     "age": 26,
+     "salaire": 7500000,
+     "ct": 1,
+     "backup": false,
+     "horsAlignement": false
+    },
+    {
+     "nom": "Matthew Tkachuk",
+     "po": "AG",
+     "hd": "G",
+     "it": 83,
+     "sp": 73,
+     "st": 82,
+     "en": 82,
+     "du": 70,
+     "di": 68,
+     "sk": 76,
+     "pa": 84,
+     "pc": 80,
+     "df": 66,
+     "sc": 81,
+     "ex": 86,
+     "ld": 76,
      "ov": 83,
      "age": 29,
-     "salaire": 10625000,
+     "salaire": 12000000,
      "ct": 1,
      "backup": false,
      "horsAlignement": false
@@ -10360,30 +10408,6 @@
      "horsAlignement": false
     },
     {
-     "nom": "Cole Sillinger",
-     "po": "AG",
-     "hd": "G",
-     "it": 67,
-     "sp": 81,
-     "st": 75,
-     "en": 81,
-     "du": 78,
-     "di": 76,
-     "sk": 82,
-     "pa": 74,
-     "pc": 80,
-     "df": 57,
-     "sc": 83,
-     "ex": 56,
-     "ld": 47,
-     "ov": 80,
-     "age": 23,
-     "salaire": 7500000,
-     "ct": 4,
-     "backup": false,
-     "horsAlignement": false
-    },
-    {
      "nom": "Luke Tuch",
      "po": "AG",
      "hd": "G",
@@ -10408,49 +10432,25 @@
      "horsAlignement": false
     },
     {
-     "nom": "Joel Farabee",
+     "nom": "Kirill Kaprizov",
      "po": "AD",
      "hd": "G",
      "it": 68,
-     "sp": 90,
-     "st": 69,
-     "en": 86,
-     "du": 77,
-     "di": 79,
-     "sk": 85,
-     "pa": 74,
-     "pc": 80,
-     "df": 62,
-     "sc": 87,
-     "ex": 58,
-     "ld": 50,
-     "ov": 82,
-     "age": 26,
-     "salaire": 7500000,
-     "ct": 1,
-     "backup": false,
-     "horsAlignement": false
-    },
-    {
-     "nom": "Matthew Tkachuk",
-     "po": "AD",
-     "hd": "G",
-     "it": 83,
-     "sp": 73,
-     "st": 82,
-     "en": 82,
-     "du": 70,
-     "di": 68,
-     "sk": 76,
-     "pa": 84,
-     "pc": 80,
-     "df": 66,
-     "sc": 81,
-     "ex": 86,
-     "ld": 76,
+     "sp": 83,
+     "st": 72,
+     "en": 87,
+     "du": 79,
+     "di": 81,
+     "sk": 87,
+     "pa": 85,
+     "pc": 81,
+     "df": 57,
+     "sc": 84,
+     "ex": 80,
+     "ld": 67,
      "ov": 83,
      "age": 29,
-     "salaire": 12000000,
+     "salaire": 10625000,
      "ct": 1,
      "backup": false,
      "horsAlignement": false
@@ -10500,6 +10500,30 @@
      "age": 27,
      "salaire": 1150000,
      "ct": 1,
+     "backup": false,
+     "horsAlignement": false
+    },
+    {
+     "nom": "Cole Sillinger",
+     "po": "AD",
+     "hd": "G",
+     "it": 67,
+     "sp": 81,
+     "st": 75,
+     "en": 81,
+     "du": 78,
+     "di": 76,
+     "sk": 82,
+     "pa": 74,
+     "pc": 80,
+     "df": 57,
+     "sc": 83,
+     "ex": 56,
+     "ld": 47,
+     "ov": 80,
+     "age": 23,
+     "salaire": 7500000,
+     "ct": 4,
      "backup": false,
      "horsAlignement": false
     },
@@ -10744,30 +10768,6 @@
      "horsAlignement": false
     },
     {
-     "nom": "Aleksanteri Kaskimaki",
-     "po": "C",
-     "hd": "G",
-     "it": 68,
-     "sp": 76,
-     "st": 74,
-     "en": 79,
-     "du": 77,
-     "di": 78,
-     "sk": 72,
-     "pa": 75,
-     "pc": 64,
-     "df": 68,
-     "sc": 72,
-     "ex": 48,
-     "ld": 37,
-     "ov": 75,
-     "age": 22,
-     "salaire": 75000,
-     "ct": 2,
-     "backup": false,
-     "horsAlignement": true
-    },
-    {
      "nom": "Gavin Brindley",
      "po": "C",
      "hd": "D",
@@ -10867,7 +10867,7 @@
   },
   "NYRANGERS": {
    "fiche": "NYRANGERS 11-7-3",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Calum Ritchie",
@@ -11448,8 +11448,8 @@
    ]
   },
   "OTTAWA": {
-   "fiche": "OTTAWA 3-16-2",
-   "maj": "nov 26 2026",
+   "fiche": "OTTAWA 3-17-2",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Ryan Poehling",
@@ -12103,7 +12103,7 @@
   },
   "PHILLY": {
    "fiche": "PHILLY 12-8-0",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Sebastian Aho",
@@ -12637,7 +12637,7 @@
   },
   "PITTSBURGH": {
    "fiche": "PITTSBURGH 7-11-4",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Ryan Strome",
@@ -13267,7 +13267,7 @@
   },
   "SANJOSE": {
    "fiche": "SANJOSE 9-9-2",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Cameron Lund",
@@ -13825,7 +13825,7 @@
   },
   "SEATTLE": {
    "fiche": "SEATTLE 11-7-2",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "T.J. Tynan",
@@ -14406,8 +14406,8 @@
    ]
   },
   "ST.LOUIS": {
-   "fiche": "ST.LOUIS 9-8-3",
-   "maj": "nov 26 2026",
+   "fiche": "ST.LOUIS 10-8-3",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Jack Roslovic",
@@ -15012,8 +15012,8 @@
    ]
   },
   "TAMPABAY": {
-   "fiche": "TAMPABAY 13-5-3",
-   "maj": "nov 26 2026",
+   "fiche": "TAMPABAY 13-5-4",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Tyson Jost",
@@ -15619,7 +15619,7 @@
   },
   "TORONTO": {
    "fiche": "TORONTO 8-12-1",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Mathew Barzal",
@@ -16153,7 +16153,7 @@
   },
   "UTAH": {
    "fiche": "UTAH 8-10-2",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Nick Suzuki",
@@ -16830,8 +16830,8 @@
    ]
   },
   "VANCOUVER": {
-   "fiche": "VANCOUVER 5-14-1",
-   "maj": "nov 26 2026",
+   "fiche": "VANCOUVER 5-15-1",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Joseph Veleno",
@@ -17389,7 +17389,7 @@
   },
   "VEGAS": {
    "fiche": "VEGAS 5-12-3",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Tye Kartye",
@@ -18018,8 +18018,8 @@
    ]
   },
   "WASHINGTON": {
-   "fiche": "WASHINGTON 10-6-4",
-   "maj": "nov 26 2026",
+   "fiche": "WASHINGTON 11-7-4",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Danton Heinen",
@@ -18553,7 +18553,7 @@
   },
   "WINNIPEG": {
    "fiche": "WINNIPEG 12-5-3",
-   "maj": "nov 26 2026",
+   "maj": "nov 28 2026",
    "joueurs": [
     {
      "nom": "Brayden Point",
@@ -18964,6 +18964,30 @@
      "horsAlignement": false
     },
     {
+     "nom": "Roman Josi",
+     "po": "D",
+     "hd": "G",
+     "it": 61,
+     "sp": 77,
+     "st": 71,
+     "en": 94,
+     "du": 78,
+     "di": 75,
+     "sk": 84,
+     "pa": 80,
+     "pc": 78,
+     "df": 60,
+     "sc": 73,
+     "ex": 99,
+     "ld": 99,
+     "ov": 81,
+     "age": 36,
+     "salaire": 5000000,
+     "ct": 1,
+     "backup": false,
+     "horsAlignement": false
+    },
+    {
      "nom": "Philip Broberg",
      "po": "D",
      "hd": "G",
@@ -18984,30 +19008,6 @@
      "age": 25,
      "salaire": 7500000,
      "ct": 2,
-     "backup": false,
-     "horsAlignement": false
-    },
-    {
-     "nom": "Thomas Harley",
-     "po": "D",
-     "hd": "G",
-     "it": 68,
-     "sp": 80,
-     "st": 75,
-     "en": 85,
-     "du": 82,
-     "di": 83,
-     "sk": 78,
-     "pa": 78,
-     "pc": 75,
-     "df": 72,
-     "sc": 75,
-     "ex": 68,
-     "ld": 62,
-     "ov": 81,
-     "age": 25,
-     "salaire": 5750000,
-     "ct": 3,
      "backup": false,
      "horsAlignement": false
     },
