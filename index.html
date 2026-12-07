@@ -64,6 +64,8 @@
   #etatMaj{font-family:var(--font-data); font-size:.7rem; color:var(--txt-faint); max-width:340px;}
 
   main{max-width:1240px; margin:0 auto; padding:26px 20px 80px;}
+  /* L'onglet Progression occupe toute la largeur de la fenêtre. */
+  main:has(#vue-progression.actif){max-width:none; padding-left:28px; padding-right:28px;}
   section.vue{display:none;}
   section.vue.actif{display:block;}
   h2{font-family:var(--font-display); font-size:1.7rem; letter-spacing:2px; color:var(--txt); margin-bottom:4px;}
@@ -408,15 +410,20 @@
     background:var(--panel); border:1px solid var(--line); color:var(--txt-dim); padding:6px 14px; cursor:pointer; border-radius:2px;
   }
   .filtres button.actif{border-color:var(--orange); color:var(--orange-bright);}
-  .prog-grille{display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:16px;}
-  .joueur-carte{background:var(--panel); border:1px solid var(--line); padding:0; overflow:hidden;}
-  .jc-tete{display:flex; align-items:baseline; gap:10px; padding:13px 16px 10px;
+  /* Une carte par joueur sur toute la largeur; ses statistiques s'y placent côte à côte
+     (une par colonne sur grand écran, empilées sur téléphone). */
+  .prog-grille{display:flex; flex-direction:column; gap:26px;}
+  .joueur-carte{background:var(--panel); border:2px solid var(--teal-bright); border-left-width:6px;
+    border-radius:6px; padding:0; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.45);}
+  .joueur-carte[data-grp="d"]{border-color:#6db3e8;}
+  .joueur-carte[data-grp="g"]{border-color:var(--orange-bright);}
+  .jc-tete{display:flex; align-items:center; gap:12px; padding:14px 20px;
     background:linear-gradient(100deg, var(--teal-deep), var(--panel)); border-bottom:1px solid var(--line); flex-wrap:wrap;}
-  .jc-nom{font-family:var(--font-body); font-weight:600; font-size:1.02rem;}
-  .jc-meta{font-family:var(--font-data); font-size:.68rem; color:var(--txt-dim); margin-left:auto; text-align:right;}
-  .jc-corps{padding:12px 16px 14px;}
-  .stat-ligne{margin-bottom:14px;}
-  .stat-ligne:last-child{margin-bottom:0;}
+  .jc-nom{font-family:var(--font-body); font-weight:700; font-size:1.3rem; letter-spacing:.3px;}
+  .jc-meta{font-family:var(--font-data); font-size:.78rem; color:var(--txt-dim); margin-left:auto; text-align:right; line-height:1.5;}
+  .jc-meta b{color:var(--txt); font-weight:600;}
+  .jc-corps{padding:16px 20px 18px; display:flex; flex-direction:column; gap:10px;}
+  .stat-ligne{background:var(--ink); border:1px solid var(--line); border-radius:5px; padding:12px 12px 12px;}
   .sl-tete{display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; font-family:var(--font-data); font-size:.7rem; margin-bottom:4px;}
   .sl-tete .nom-stat{color:var(--txt-dim); text-transform:uppercase; letter-spacing:1px; display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; row-gap:3px; min-width:0;}
   .sl-tete .valeurs{color:var(--txt); display:inline-flex; align-items:center; gap:4px; white-space:nowrap; margin-left:auto;}
@@ -437,23 +444,22 @@
   .badge-etat.indef{background:transparent; border:1px solid var(--txt-faint); color:var(--txt-faint);}
   .barre .jalon{position:absolute; top:-2px; bottom:-2px; width:1px; background:var(--txt-faint); opacity:.55;}
   .barre .jalon.memo{width:2px; background:var(--orange-bright); opacity:1; box-shadow:0 0 4px rgba(234,114,0,.8);}
-  .jc-mods{font-size:.68rem; color:var(--teal-bright); padding:6px 16px 0; font-family:var(--font-data);}
+  .jc-mods{font-size:.78rem; color:var(--teal-bright); padding:9px 20px; font-family:var(--font-data);
+    background:var(--panel2); border-bottom:1px solid var(--line); line-height:1.5;}
   .jc-mods b{color:var(--orange-bright); font-weight:700;}
-  .att-input{width:64px; background:var(--teal-deep); border:1px solid var(--line); color:var(--txt);
+  .att-input{width:78px; background:var(--teal-deep); border:1px solid var(--line); color:var(--txt);
     font-family:var(--font-data); font-size:.7rem; padding:2px 5px; border-radius:2px; text-align:right;}
   .att-input:focus{border-color:var(--orange); outline:none;}
-  .jc-note{font-size:.68rem; color:var(--txt-faint); padding:8px 16px 12px; border-top:1px dashed var(--line);}
+  .jc-note{font-size:.74rem; color:var(--txt-faint); padding:9px 20px 12px; border-top:1px dashed var(--line);}
   /* Paliers de progression : six tuiles, celle du degré atteint est encadrée */
-  .stat-ligne{padding-bottom:14px; border-bottom:1px solid var(--line);}
-  .stat-ligne:last-child{padding-bottom:0; border-bottom:none;}
   .barre .rempli.n-oublier, .barre .rempli.n-decevante{background:var(--bad);}
   .barre .rempli.n-correcte{background:var(--txt-faint);}
   .barre .rempli.n-satisfaisante{background:var(--teal-bright);}
   .barre .rempli.n-excellente{background:var(--teal);}
   .paliers{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px;}
   .palier{border:1px solid var(--line); border-radius:4px; padding:6px 4px; text-align:center; background:var(--panel2); min-width:0;}
-  .palier .pl-nom{display:block; font-family:var(--font-body); font-size:.58rem; letter-spacing:1px; text-transform:uppercase; color:var(--txt-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .palier .pl-seuil{display:block; font-family:var(--font-data); font-size:.78rem; color:var(--txt-dim); margin-top:2px;}
+  .palier .pl-nom{display:block; font-family:var(--font-body); font-size:.58rem; letter-spacing:1px; text-transform:uppercase; color:var(--txt); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .palier .pl-seuil{display:block; font-family:var(--font-data); font-size:.78rem; color:#fff; margin-top:2px;}
   .palier.atteint{border-width:2px; padding:5px 3px; background:var(--panel);}
   .palier.atteint .pl-nom, .palier.atteint .pl-seuil{font-weight:700;}
   .palier.atteint.n-oublier, .palier.atteint.n-decevante{border-color:var(--bad);}
@@ -464,6 +470,26 @@
   .palier.atteint.n-satisfaisante .pl-nom, .palier.atteint.n-excellente .pl-nom{color:var(--teal-bright);}
   .palier.atteint.n-memorable{border-color:var(--orange); box-shadow:0 0 6px rgba(234,114,0,.45);}
   .palier.atteint.n-memorable .pl-nom{color:var(--orange-bright);}
+  /* Lisibilité : textes de l'onglet Progression en blanc plutôt qu'en gris */
+  #vue-progression .sl-tete .nom-stat{color:var(--txt);}
+  #vue-progression .sl-tete .valeurs{color:#fff; font-weight:600;}
+  #vue-progression .sl-tete .valeurs .att{color:var(--txt); font-weight:400;}
+  #vue-progression .jc-meta{color:var(--txt);}
+  #vue-progression .jc-note{color:var(--txt);}
+  #vue-progression .h2-sous:not(.prog-source){color:var(--txt);}
+  /* Grand écran : chaque statistique sur une rangée, valeur et barre à gauche,
+     les six paliers alignés à droite (mêmes colonnes d'une statistique à l'autre). */
+  @media (min-width:900px){
+    .stat-ligne{display:grid; grid-template-columns:minmax(300px,1fr) 2fr; grid-template-rows:auto auto; column-gap:24px; align-items:center;}
+    .stat-ligne > .sl-tete, .stat-ligne > .barre{grid-column:1;}
+    .stat-ligne > .barre{align-self:start;}
+    .stat-ligne > .paliers{grid-column:2; grid-row:1 / span 2; grid-template-columns:repeat(6,1fr); margin-top:0;}
+    .stat-ligne .sl-tete{font-size:.8rem;}
+    .palier{padding:8px 4px;}
+    .palier.atteint{padding:7px 3px;}
+    .palier .pl-nom{font-size:.68rem;}
+    .palier .pl-seuil{font-size:.95rem;}
+  }
 
   /* ---------- OV détaillé ---------- */
   .ovd-panneau{background:var(--panel); border:1px solid var(--line); padding:18px 20px; margin-bottom:18px;}
@@ -510,7 +536,10 @@
 
   @media (max-width:700px){
     .head-meta{margin-left:0; text-align:left;}
-    .prog-grille{grid-template-columns:1fr;}
+    .jc-tete{padding:12px 14px;}
+    .jc-nom{font-size:1.15rem;}
+    .jc-mods{padding:8px 14px;}
+    .jc-corps{padding:12px; grid-template-columns:1fr;}
     nav .maj-zone{width:100%; justify-content:flex-start;}
   }
   @media (prefers-reduced-motion:reduce){
@@ -4170,7 +4199,7 @@ function rendreProgression(){
       <div class="jc-tete">
         <span class="jc-nom">${j.nom}</span>
         <span class="profil-tag ${tag}">${p.profil}</span>
-        <span class="jc-meta">${j.age} ans · OV ${j.ov}<br>${fmtArgent(j.salaire)} · ${j.ct} an${j.ct>1?'s':''}</span>
+        <span class="jc-meta"><b>${j.po}</b> · ${j.age} ans · <b>OV ${j.ov}</b><br>${fmtArgent(j.salaire)} · ${j.ct} an${j.ct>1?'s':''}</span>
       </div>
       <div class="jc-mods">ModA ${fmtMod(modA(j))} · ModS estimé <b>${fmtMod(mods)}</b>${mods!==null?` · Recote probable des cotes-clés : <b>${fmtMod(four.min)}</b> à <b>${fmtMod(four.max)}</b>`:''}</div>
       <div class="jc-corps">`;
