@@ -415,7 +415,7 @@
   .jc-nom{font-family:var(--font-body); font-weight:600; font-size:1.02rem;}
   .jc-meta{font-family:var(--font-data); font-size:.68rem; color:var(--txt-dim); margin-left:auto; text-align:right;}
   .jc-corps{padding:12px 16px 14px;}
-  .stat-ligne{margin-bottom:11px;}
+  .stat-ligne{margin-bottom:14px;}
   .stat-ligne:last-child{margin-bottom:0;}
   .sl-tete{display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; font-family:var(--font-data); font-size:.7rem; margin-bottom:4px;}
   .sl-tete .nom-stat{color:var(--txt-dim); text-transform:uppercase; letter-spacing:1px; display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; row-gap:3px; min-width:0;}
@@ -443,6 +443,27 @@
     font-family:var(--font-data); font-size:.7rem; padding:2px 5px; border-radius:2px; text-align:right;}
   .att-input:focus{border-color:var(--orange); outline:none;}
   .jc-note{font-size:.68rem; color:var(--txt-faint); padding:8px 16px 12px; border-top:1px dashed var(--line);}
+  /* Paliers de progression : six tuiles, celle du degré atteint est encadrée */
+  .stat-ligne{padding-bottom:14px; border-bottom:1px solid var(--line);}
+  .stat-ligne:last-child{padding-bottom:0; border-bottom:none;}
+  .barre .rempli.n-oublier, .barre .rempli.n-decevante{background:var(--bad);}
+  .barre .rempli.n-correcte{background:var(--txt-faint);}
+  .barre .rempli.n-satisfaisante{background:var(--teal-bright);}
+  .barre .rempli.n-excellente{background:var(--teal);}
+  .paliers{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px;}
+  .palier{border:1px solid var(--line); border-radius:4px; padding:6px 4px; text-align:center; background:var(--panel2); min-width:0;}
+  .palier .pl-nom{display:block; font-family:var(--font-body); font-size:.58rem; letter-spacing:1px; text-transform:uppercase; color:var(--txt-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .palier .pl-seuil{display:block; font-family:var(--font-data); font-size:.78rem; color:var(--txt-dim); margin-top:2px;}
+  .palier.atteint{border-width:2px; padding:5px 3px; background:var(--panel);}
+  .palier.atteint .pl-nom, .palier.atteint .pl-seuil{font-weight:700;}
+  .palier.atteint.n-oublier, .palier.atteint.n-decevante{border-color:var(--bad);}
+  .palier.atteint.n-oublier .pl-nom, .palier.atteint.n-decevante .pl-nom{color:var(--bad);}
+  .palier.atteint.n-correcte{border-color:var(--txt-dim);}
+  .palier.atteint.n-correcte .pl-nom, .palier.atteint .pl-seuil{color:var(--txt);}
+  .palier.atteint.n-satisfaisante, .palier.atteint.n-excellente{border-color:var(--teal-bright);}
+  .palier.atteint.n-satisfaisante .pl-nom, .palier.atteint.n-excellente .pl-nom{color:var(--teal-bright);}
+  .palier.atteint.n-memorable{border-color:var(--orange); box-shadow:0 0 6px rgba(234,114,0,.45);}
+  .palier.atteint.n-memorable .pl-nom{color:var(--orange-bright);}
 
   /* ---------- OV détaillé ---------- */
   .ovd-panneau{background:var(--panel); border:1px solid var(--line); padding:18px 20px; margin-bottom:18px;}
@@ -4085,6 +4106,32 @@ const BADGES_NIVEAUX = {
   indef:'<span class="badge-etat indef">à définir</span>'
 };
 function fmtMod(v){ return v===null||v===undefined ? '—' : (v>0?'+':'')+v; }
+/* Seuil d'entrée d'un degré, tel qu'affiché sur sa tuile. Un degré s'acquiert en
+   DÉPASSANT STRICTEMENT son seuil : pour un total entier (buts, points…), « > 4 »
+   revient à « ≥ 5 », plus lisible. */
+function libelleSeuilPalier(cle, s){
+  if (s===null || s===undefined || !isFinite(s)) return '–';
+  const def = STATS_DEF[cle] || {};
+  if (def.rythme) return '≥ ' + fmtStat(cle, Math.floor(s) + 1);
+  // Seuil hors de la précision affichée (ex. 10,9975 % : la matrice code un « ≥ 11,00 ») :
+  // on montre la plus petite valeur affichable qui le dépasse.
+  const m = Math.pow(10, def.decimales ?? 1), x = s * m;
+  if (Math.abs(x - Math.round(x)) > 1e-6) return '≥ ' + fmtStat(cle, Math.ceil(x) / m);
+  return '> ' + fmtStat(cle, s);
+}
+/* Grille des six paliers, dans l'ordre du plus bas au plus haut (comme sur ushl.ca).
+   À oublier n'a pas de seuil d'entrée : c'est tout ce qui ne dépasse pas Décevante. */
+const ORDRE_PALIERS = [5, 4, 3, 2, 1, 0];
+function paliersHtml(cle, ev){
+  const seuils = ev.seuils || [null,null,null,null,null,null];
+  return '<div class="paliers">' + ORDRE_PALIERS.map(i=>{
+    const n = NIVEAUX[i];
+    const atteint = ev.statut===n.cle;
+    const seuil = n.cle==='oublier' ? '–' : libelleSeuilPalier(cle, seuils[i]);
+    return `<div class="palier n-${n.cle}${atteint?' atteint':''}" title="${n.nom} : ModS ${n.mods>0?'+':''}${n.mods}">
+      <span class="pl-nom">${n.nom}</span><span class="pl-seuil">${seuil}</span></div>`;
+  }).join('') + '</div>';
+}
 function rendreProgression(){
   const matrices = chargerMatrices();
   const overrides = chargerOverrides();
@@ -4162,8 +4209,9 @@ function rendreProgression(){
         </div>
         <div class="barre">
           ${jalons}
-          <div class="rempli ${ev.statut==='memorable'?'memo':''}" style="width:${pctBarre.toFixed(1)}%"></div>
+          <div class="rempli ${ev.statut==='memorable'?'memo':'n-'+ev.statut}" style="width:${pctBarre.toFixed(1)}%"></div>
         </div>
+        ${paliersHtml(cle, ev)}
       </div>`;
     }
     html += `</div>`;
