@@ -458,8 +458,8 @@
   .barre .rempli.n-excellente{background:var(--teal);}
   .paliers{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px;}
   .palier{border:1px solid var(--line); border-radius:4px; padding:6px 4px; text-align:center; background:var(--panel2); min-width:0;}
-  .palier .pl-nom{display:block; font-family:var(--font-body); font-size:.58rem; letter-spacing:1px; text-transform:uppercase; color:var(--txt-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .palier .pl-seuil{display:block; font-family:var(--font-data); font-size:.78rem; color:var(--txt-dim); margin-top:2px;}
+  .palier .pl-nom{display:block; font-family:var(--font-body); font-size:.58rem; letter-spacing:1px; text-transform:uppercase; color:var(--txt); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .palier .pl-seuil{display:block; font-family:var(--font-data); font-size:.78rem; color:#fff; margin-top:2px;}
   .palier.atteint{border-width:2px; padding:5px 3px; background:var(--panel);}
   .palier.atteint .pl-nom, .palier.atteint .pl-seuil{font-weight:700;}
   .palier.atteint.n-oublier, .palier.atteint.n-decevante{border-color:var(--bad);}
@@ -470,6 +470,13 @@
   .palier.atteint.n-satisfaisante .pl-nom, .palier.atteint.n-excellente .pl-nom{color:var(--teal-bright);}
   .palier.atteint.n-memorable{border-color:var(--orange); box-shadow:0 0 6px rgba(234,114,0,.45);}
   .palier.atteint.n-memorable .pl-nom{color:var(--orange-bright);}
+  /* Lisibilité : textes de l'onglet Progression en blanc plutôt qu'en gris */
+  #vue-progression .sl-tete .nom-stat{color:var(--txt);}
+  #vue-progression .sl-tete .valeurs{color:#fff; font-weight:600;}
+  #vue-progression .sl-tete .valeurs .att{color:var(--txt); font-weight:400;}
+  #vue-progression .jc-meta{color:var(--txt);}
+  #vue-progression .jc-note{color:var(--txt);}
+  #vue-progression .h2-sous:not(.prog-source){color:var(--txt);}
   /* Grand écran : chaque statistique sur une rangée, valeur et barre à gauche,
      les six paliers alignés à droite (mêmes colonnes d'une statistique à l'autre). */
   @media (min-width:900px){
