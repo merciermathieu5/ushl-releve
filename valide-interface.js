@@ -353,6 +353,24 @@ const ATTENDU = {
   ok(cartes.length >= 20, 'Cartes de progression rendues (' + cartes.length + ')');
   ok(doc.querySelector('#progGrille').textContent.includes('ModS estimé'), 'ModA / ModS affichés sur les cartes');
   ok(doc.querySelectorAll('#progGrille .att-input').length > 0, 'Champs de cible Mémorable présents');
+  {
+    // Paliers de progression : six tuiles par statistique, au plus une encadrée
+    const lignes = [...doc.querySelectorAll('#progGrille .stat-ligne')];
+    ok(lignes.length > 0 && lignes.every(l => l.querySelectorAll('.paliers .palier').length === 6),
+      'Chaque statistique montre ses six paliers (' + lignes.length + ' lignes)');
+    ok(lignes.every(l => l.querySelectorAll('.palier.atteint').length <= 1), 'Au plus un palier encadré par statistique');
+    const noms = [...lignes[0].querySelectorAll('.pl-nom')].map(e => e.textContent);
+    egal(noms.join('|'), 'À oublier|Décevante|Correcte|Satisfaisante|Excellente|Mémorable', 'Paliers du plus bas au plus haut');
+    const accord = lignes.filter(l => l.querySelector('.palier.atteint')).every(l => {
+      const nomAtteint = l.querySelector('.palier.atteint .pl-nom').textContent;
+      return l.querySelector('.badge-etat').textContent === nomAtteint;
+    });
+    ok(accord, 'Le palier encadré correspond au badge de la statistique');
+    egal(W.libelleSeuilPalier('gwg', 4), '≥ 5', 'Total entier : « > 4 » affiché « ≥ 5 »');
+    egal(W.libelleSeuilPalier('shotpct', 10.9975), '≥ 11.00', 'Seuil 10,9975 % affiché « ≥ 11.00 »');
+    egal(W.libelleSeuilPalier('pmrang', 0.47), '> 0.47', 'Ratio sur la précision affichée : « > »');
+    egal(W.libelleSeuilPalier('pts', null), '–', 'Seuil inconnu : tiret');
+  }
   const selMatrice = doc.querySelector('#selMatrice');
   egal(selMatrice.options.length, 15, 'Sélecteur des 15 matrices peuplé');
   ok(doc.querySelector('#selStat').options.length >= 1, 'Sélecteur de statistique peuplé');
