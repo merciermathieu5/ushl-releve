@@ -1,13 +1,13 @@
 {
- "genere": "2026-12-19T01:43:00.907Z",
- "maj": "déc 17 2026",
+ "genere": "2026-12-19T15:37:18.380Z",
+ "maj": "déc 19 2026",
  "source": "ushl.ca — TeamRosters.php (PRO)",
  "nbEquipes": 32,
  "reprises": [],
  "equipes": {
   "ANAHEIM": {
-   "fiche": "ANAHEIM 15-12-2",
-   "maj": "déc 17 2026",
+   "fiche": "ANAHEIM 16-12-2",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Sidney Crosby",
@@ -612,8 +612,8 @@
    ]
   },
   "BOSTON": {
-   "fiche": "BOSTON 15-10-5",
-   "maj": "déc 17 2026",
+   "fiche": "BOSTON 15-11-5",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Jordan Kyrou",
@@ -1170,8 +1170,8 @@
    ]
   },
   "BUFFALO": {
-   "fiche": "BUFFALO 11-17-2",
-   "maj": "déc 17 2026",
+   "fiche": "BUFFALO 11-18-2",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Mika Zibanejad",
@@ -1776,8 +1776,8 @@
    ]
   },
   "CALGARY": {
-   "fiche": "CALGARY 9-17-4",
-   "maj": "déc 17 2026",
+   "fiche": "CALGARY 9-18-4",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Olivier Nadeau",
@@ -2478,8 +2478,8 @@
    ]
   },
   "CAROLINA": {
-   "fiche": "CAROLINA 15-15-0",
-   "maj": "déc 17 2026",
+   "fiche": "CAROLINA 15-16-0",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Evan Vierling",
@@ -2550,30 +2550,6 @@
      "age": 31,
      "salaire": 8750000,
      "ct": 4,
-     "backup": false,
-     "horsAlignement": false
-    },
-    {
-     "nom": "Teuvo Taravainen",
-     "po": "C",
-     "hd": "G",
-     "it": 81,
-     "sp": 70,
-     "st": 57,
-     "en": 91,
-     "du": 84,
-     "di": 89,
-     "sk": 88,
-     "pa": 82,
-     "pc": 83,
-     "df": 49,
-     "sc": 82,
-     "ex": 98,
-     "ld": 94,
-     "ov": 81,
-     "age": 32,
-     "salaire": 6250000,
-     "ct": 3,
      "backup": false,
      "horsAlignement": false
     },
@@ -2742,6 +2718,30 @@
      "age": 26,
      "salaire": 2575000,
      "ct": 2,
+     "backup": false,
+     "horsAlignement": false
+    },
+    {
+     "nom": "Teuvo Taravainen",
+     "po": "AD",
+     "hd": "G",
+     "it": 81,
+     "sp": 70,
+     "st": 57,
+     "en": 91,
+     "du": 84,
+     "di": 89,
+     "sk": 88,
+     "pa": 82,
+     "pc": 83,
+     "df": 49,
+     "sc": 82,
+     "ex": 98,
+     "ld": 94,
+     "ov": 81,
+     "age": 32,
+     "salaire": 6250000,
+     "ct": 3,
      "backup": false,
      "horsAlignement": false
     },
@@ -3060,8 +3060,8 @@
    ]
   },
   "CHICAGO": {
-   "fiche": "CHICAGO 12-14-3",
-   "maj": "déc 17 2026",
+   "fiche": "CHICAGO 13-14-3",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Tim Stutzle",
@@ -3666,8 +3666,8 @@
    ]
   },
   "COLORADO": {
-   "fiche": "COLORADO 11-15-4",
-   "maj": "déc 17 2026",
+   "fiche": "COLORADO 12-15-4",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Nicolas Petan",
@@ -4248,8 +4248,8 @@
    ]
   },
   "COLUMBUS": {
-   "fiche": "COLUMBUS 17-9-4",
-   "maj": "déc 17 2026",
+   "fiche": "COLUMBUS 18-9-4",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Ryan McLeod",
@@ -4782,8 +4782,8 @@
    ]
   },
   "DALLAS": {
-   "fiche": "DALLAS 15-11-2",
-   "maj": "déc 17 2026",
+   "fiche": "DALLAS 16-12-2",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Justin Sourdif",
@@ -5364,8 +5364,8 @@
    ]
   },
   "DETROIT": {
-   "fiche": "DETROIT 15-11-4",
-   "maj": "déc 17 2026",
+   "fiche": "DETROIT 16-11-4",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Martin Necas",
@@ -5387,6 +5387,30 @@
      "ov": 81,
      "age": 27,
      "salaire": 10625000,
+     "ct": 1,
+     "backup": false,
+     "horsAlignement": false
+    },
+    {
+     "nom": "Jaromir Pytlik",
+     "po": "C",
+     "hd": "D",
+     "it": 75,
+     "sp": 71,
+     "st": 79,
+     "en": 76,
+     "du": 82,
+     "di": 76,
+     "sk": 67,
+     "pa": 68,
+     "pc": 71,
+     "df": 62,
+     "sc": 72,
+     "ex": 63,
+     "ld": 40,
+     "ov": 75,
+     "age": 25,
+     "salaire": 75000,
      "ct": 1,
      "backup": false,
      "horsAlignement": false
@@ -5966,36 +5990,12 @@
      "ct": 2,
      "backup": false,
      "horsAlignement": true
-    },
-    {
-     "nom": "Jaromir Pytlik",
-     "po": "C",
-     "hd": "D",
-     "it": 75,
-     "sp": 71,
-     "st": 79,
-     "en": 76,
-     "du": 82,
-     "di": 76,
-     "sk": 67,
-     "pa": 68,
-     "pc": 71,
-     "df": 62,
-     "sc": 72,
-     "ex": 63,
-     "ld": 40,
-     "ov": 75,
-     "age": 25,
-     "salaire": 75000,
-     "ct": 1,
-     "backup": false,
-     "horsAlignement": true
     }
    ]
   },
   "EDMONTON": {
-   "fiche": "EDMONTON 14-14-2",
-   "maj": "déc 17 2026",
+   "fiche": "EDMONTON 15-14-2",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Xavier Bourgault",
@@ -6576,8 +6576,8 @@
    ]
   },
   "FLORIDE": {
-   "fiche": "FLORIDE 15-11-3",
-   "maj": "déc 17 2026",
+   "fiche": "FLORIDE 16-11-3",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Rory Kerins",
@@ -7230,8 +7230,8 @@
    ]
   },
   "ISLANDERS": {
-   "fiche": "ISLANDERS 14-12-4",
-   "maj": "déc 17 2026",
+   "fiche": "ISLANDERS 14-13-4",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Jack Hughes",
@@ -7812,8 +7812,8 @@
    ]
   },
   "LOSANGELES": {
-   "fiche": "LOSANGELES 14-14-1",
-   "maj": "déc 17 2026",
+   "fiche": "LOSANGELES 15-14-1",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Brayden Yager",
@@ -8394,8 +8394,8 @@
    ]
   },
   "MINNESOTA": {
-   "fiche": "MINNESOTA 11-16-3",
-   "maj": "déc 17 2026",
+   "fiche": "MINNESOTA 11-17-3",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Patrick Guay",
@@ -8976,8 +8976,8 @@
    ]
   },
   "MONTREAL": {
-   "fiche": "MONTREAL 16-11-3",
-   "maj": "déc 17 2026",
+   "fiche": "MONTREAL 16-12-3",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Steven Stamkos",
@@ -9292,30 +9292,6 @@
      "horsAlignement": false
     },
     {
-     "nom": "Seamus Casey",
-     "po": "D",
-     "hd": "D",
-     "it": 73,
-     "sp": 78,
-     "st": 70,
-     "en": 73,
-     "du": 70,
-     "di": 72,
-     "sk": 79,
-     "pa": 67,
-     "pc": 68,
-     "df": 73,
-     "sc": 63,
-     "ex": 45,
-     "ld": 32,
-     "ov": 75,
-     "age": 22,
-     "salaire": 80000,
-     "ct": 2,
-     "backup": false,
-     "horsAlignement": false
-    },
-    {
      "nom": "Mikhail Sergachev",
      "po": "D",
      "hd": "G",
@@ -9578,12 +9554,36 @@
      "ct": 2,
      "backup": false,
      "horsAlignement": true
+    },
+    {
+     "nom": "Seamus Casey",
+     "po": "D",
+     "hd": "D",
+     "it": 73,
+     "sp": 78,
+     "st": 70,
+     "en": 73,
+     "du": 70,
+     "di": 72,
+     "sk": 79,
+     "pa": 67,
+     "pc": 68,
+     "df": 73,
+     "sc": 63,
+     "ex": 45,
+     "ld": 32,
+     "ov": 75,
+     "age": 22,
+     "salaire": 80000,
+     "ct": 2,
+     "backup": false,
+     "horsAlignement": true
     }
    ]
   },
   "NASHVILLE": {
-   "fiche": "NASHVILLE 14-14-2",
-   "maj": "déc 17 2026",
+   "fiche": "NASHVILLE 15-14-2",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Nazem Kadri",
@@ -10188,8 +10188,8 @@
    ]
   },
   "NEWJERSEY": {
-   "fiche": "NEWJERSEY 8-17-4",
-   "maj": "déc 17 2026",
+   "fiche": "NEWJERSEY 9-17-4",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Frank Nazar",
@@ -10866,8 +10866,8 @@
    ]
   },
   "NYRANGERS": {
-   "fiche": "NYRANGERS 15-10-4",
-   "maj": "déc 17 2026",
+   "fiche": "NYRANGERS 16-10-4",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Calum Ritchie",
@@ -11472,8 +11472,8 @@
    ]
   },
   "OTTAWA": {
-   "fiche": "OTTAWA 5-22-2",
-   "maj": "déc 17 2026",
+   "fiche": "OTTAWA 5-23-2",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Ryan Poehling",
@@ -12150,8 +12150,8 @@
    ]
   },
   "PHILLY": {
-   "fiche": "PHILLY 16-12-1",
-   "maj": "déc 17 2026",
+   "fiche": "PHILLY 17-12-1",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Sebastian Aho",
@@ -12684,8 +12684,8 @@
    ]
   },
   "PITTSBURGH": {
-   "fiche": "PITTSBURGH 8-16-5",
-   "maj": "déc 17 2026",
+   "fiche": "PITTSBURGH 8-17-5",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Ryan Strome",
@@ -13314,8 +13314,8 @@
    ]
   },
   "SANJOSE": {
-   "fiche": "SANJOSE 15-11-3",
-   "maj": "déc 17 2026",
+   "fiche": "SANJOSE 15-12-3",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Jesperi Kotkaniemi",
@@ -13872,8 +13872,8 @@
    ]
   },
   "SEATTLE": {
-   "fiche": "SEATTLE 17-10-2",
-   "maj": "déc 17 2026",
+   "fiche": "SEATTLE 17-11-2",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "T.J. Tynan",
@@ -14454,8 +14454,8 @@
    ]
   },
   "ST.LOUIS": {
-   "fiche": "ST.LOUIS 16-10-3",
-   "maj": "déc 17 2026",
+   "fiche": "ST.LOUIS 17-10-3",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Jack Roslovic",
@@ -15060,8 +15060,8 @@
    ]
   },
   "TAMPABAY": {
-   "fiche": "TAMPABAY 17-9-4",
-   "maj": "déc 17 2026",
+   "fiche": "TAMPABAY 18-9-4",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Tyson Jost",
@@ -15666,8 +15666,8 @@
    ]
   },
   "TORONTO": {
-   "fiche": "TORONTO 11-18-1",
-   "maj": "déc 17 2026",
+   "fiche": "TORONTO 12-18-1",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Mathew Barzal",
@@ -16200,8 +16200,8 @@
    ]
   },
   "UTAH": {
-   "fiche": "UTAH 13-12-3",
-   "maj": "déc 17 2026",
+   "fiche": "UTAH 13-14-3",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Nick Suzuki",
@@ -16854,8 +16854,8 @@
    ]
   },
   "VANCOUVER": {
-   "fiche": "VANCOUVER 9-20-1",
-   "maj": "déc 17 2026",
+   "fiche": "VANCOUVER 9-21-1",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Joseph Veleno",
@@ -17436,8 +17436,8 @@
    ]
   },
   "VEGAS": {
-   "fiche": "VEGAS 7-18-4",
-   "maj": "déc 17 2026",
+   "fiche": "VEGAS 7-19-4",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Tye Kartye",
@@ -18090,8 +18090,8 @@
    ]
   },
   "WASHINGTON": {
-   "fiche": "WASHINGTON 15-9-6",
-   "maj": "déc 17 2026",
+   "fiche": "WASHINGTON 16-9-6",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Danton Heinen",
@@ -18624,8 +18624,8 @@
    ]
   },
   "WINNIPEG": {
-   "fiche": "WINNIPEG 19-7-3",
-   "maj": "déc 17 2026",
+   "fiche": "WINNIPEG 19-8-3",
+   "maj": "déc 19 2026",
    "joueurs": [
     {
      "nom": "Brayden Point",
